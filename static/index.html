@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Allenwater - Innovative Water Solutions</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #1a5276;
+            --secondary: #3498db;
+            --accent: #2ecc71;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --text: #333;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f9f9f9;
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 1rem 0;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo i {
+            font-size: 2rem;
+        }
+
+        .logo h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            padding: 5px 10px;
+            border-radius: 4px;
+        }
+
+        nav a:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .hero {
+            background: linear-gradient(rgba(26, 82, 118, 0.85), rgba(52, 152, 219, 0.85));
+            color: white;
+            text-align: center;
+            padding: 6rem 0;
+            margin-bottom: 3rem;
+        }
+
+        .hero h2 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--accent);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: var(--shadow);
+        }
+
+        .btn:hover {
+            background-color: #27ae60;
+            transform: translateY(-3px);
+        }
+
+        .services {
+            padding: 4rem 0;
+            background-color: white;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s ease;
+            border: 1px solid #e0e0e0;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .service-card.future {
+            opacity: 0.7;
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+        }
+
+        .service-icon {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin: 0 auto 1.5rem;
+        }
+
+        .service-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+        
+        .service-card .btn {
+	    margin-top: 15px;
+	    padding: 8px 20px;
+	    font-size: 0.9rem;
+	}
+
+        .status-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .status-active {
+            background: var(--accent);
+            color: white;
+        }
+
+        .status-future {
+            background: #95a5a6;
+            color: white;
+        }
+
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 3rem 0 1rem;
+            margin-top: 3rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-column h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 50px;
+            height: 3px;
+            background-color: var(--accent);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #bdc3c7;
+        }
+
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            nav ul {
+                flex-direction: column;
+                gap: 0.5rem;
+                text-align: center;
+            }
+            
+            .hero h2 {
+                font-size: 2.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-tint"></i>
+                    <h1>Allenwater</h1>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#services">Platforms</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+   <section class="hero" id="home" style="background: linear-gradient(rgba(26, 82, 118, 0.85), rgba(52, 152, 219, 0.85)), url('/images/woman-1807533_1920.jpg'); background-size: cover; background-position: center;">
+        <div class="container">
+            <h2>Innovative Water Solutions</h2>
+            <p>Comprehensive water research, monitoring, and management platforms for sustainable water resource management.</p>
+            <a href="#services" class="btn">Explore Our Platforms</a>
+        </div>
+    </section>
+
+    <section class="services" id="services">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Platforms</h2>
+                <p>Integrated solutions for water management and research</p>
+            </div>
+           <div class="services-grid">
+    <div class="service-card">
+        <div class="service-icon">
+            <i class="fas fa-globe"></i>
+        </div>
+        <span class="status-badge status-active">ACTIVE</span>
+        <h3>Main Portal</h3>
+        <p>Central hub for Allenwater services and platform access</p>
+    </div>
+
+    <div class="service-card">
+        <div class="service-icon">
+            <i class="fas fa-flask"></i>
+        </div>
+        <span class="status-badge status-active">ACTIVE</span>
+        <h3>Water Research</h3>
+        <p>Advanced research data and proposal management system</p>
+        <a href="https://research.allenwater.co.uk" class="btn" target="_blank" style="margin-top: 15px;">Visit Research</a>
+    </div>
+
+    <div class="service-card">
+        <div class="service-icon">
+            <i class="fas fa-heartbeat"></i>
+        </div>
+        <span class="status-badge status-active">ACTIVE</span>
+        <h3>Proof of Concept Platform</h3>
+        <p>Healthcare data analytics and monitoring platform</p>
+        <a href="https://lgtone.allenwater.co.uk" class="btn" target="_blank" style="margin-top: 15px;">Visit POC</a>
+    </div>
+
+    <div class="service-card">
+        <div class="service-icon">
+            <i class="fas fa-desktop"></i>
+        </div>
+        <span class="status-badge status-active">ACTIVE</span>
+        <h3>Remote Access</h3>
+        <p>Secure remote desktop and management access</p>
+        <a href="https://remote.allenwater.co.uk" class="btn" target="_blank" style="margin-top: 15px;">Visit Remote</a>
+    </div>
+
+<!--
+    <div class="service-card future">
+        <div class="service-icon">
+            <i class="fas fa-water"></i>
+        </div>
+        <span class="status-badge status-future">COMING SOON</span>
+        <h3>LPOA</h3>
+        <p>LPOA</p>
+    </div>
+-->
+
+    <div class="service-card">
+        <div class="service-icon">
+            <i class="fas fa-water"></i>
+        </div>
+        <span class="status-badge status-active">ACTIVE</span>
+        <h3>LPOA</h3>
+        <p>Life Plan Of Action</p>
+        <a href="https://lpoa.allenwater.co.uk" class="btn" target="_blank" style="margin-top: 15px;">Visit LPOA</a>
+    </div>
+</div>
+        </div>
+    </section>
+
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Allenwater</h3>
+                    <p>Providing innovative water solutions through integrated technology platforms.</p>
+                </div>
+<div class="footer-column">
+    <h3>Platform Status</h3>
+    <p>Main Portal: <strong>Active</strong></p>
+    <p>Research: <strong>Active</strong></p>
+    <p>Proof of Concept: <strong>Active</strong></p>
+    <p>Remote Access: <strong>Active</strong></p>
+    <p>LPOA: <strong>Active</strong></p>
+</div>
+                <div class="footer-column">
+                    <h3>Contact</h3>
+                    <p>United Kingdom</p>
+                    <p>info@allenwater.co.uk</p>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2025 Allenwater. All rights reserved. | Bringing water of life in Jesus' name</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
